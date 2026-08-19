@@ -13,6 +13,7 @@ export const navigation = [
   { label: "Coverage", href: `${homePath}#coverage` },
   { label: "How it works", href: `${homePath}#how-it-works` },
   { label: "Privacy", href: `${homePath}#privacy` },
+  { label: "Legal", href: `${homePath}#legal` },
   { label: "FAQ", href: `${homePath}#faq` },
   { label: "Application preview", href: `${homePath}#apply` },
 ];
@@ -60,6 +61,15 @@ export const privacyBoundary = [
   "The assessment is not a security audit or compliance certification.",
   "Each technical pilot requires separate customer-specific planning and authorization.",
   "V1 uses no analytics.",
+];
+
+export const legalBoundaries = [
+  "Independent informational project; not affiliated with, sponsored by, or endorsed by Salesforce or Salesforce, Inc.",
+  "Salesforce is a trademark of Salesforce, Inc.; this site uses the mark only to identify the ecosystem where the planned assessment would operate.",
+  "No legal, security, compliance, financial, or professional advice is provided through this website.",
+  "No production support, managed service, hosted product, service-level commitment, or remediation outcome is promised through this website.",
+  "All scanner capability descriptions are bounded by the stated selected-check scope; unsupported or unproven areas remain planned, sample, manual-review, or Not Assessed.",
+  "All rights reserved unless a separate written license is provided.",
 ];
 
 export const faqs = [

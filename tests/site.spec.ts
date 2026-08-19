@@ -40,6 +40,36 @@ test("home page renders the locked offer and permanent website boundary", async 
   await expect(
     page.getByText("Does this website connect to Salesforce?", { exact: true }),
   ).toBeVisible();
+  await expect(
+    page.getByRole("heading", {
+      name: /Independent informational site\. No implied affiliation or guarantee\./i,
+    }),
+  ).toBeVisible();
+  const legal = page.locator("#legal");
+  await expect(
+    legal.getByText(
+      /not affiliated with, sponsored by, or endorsed by Salesforce/i,
+    ),
+  ).toBeVisible();
+  await expect(
+    legal.getByText(
+      /All rights reserved unless a separate written license is provided/i,
+    ),
+  ).toBeVisible();
+  await expect(
+    legal.getByText(/Salesforce is a trademark of Salesforce, Inc\./i),
+  ).toBeVisible();
+  await expect(
+    legal.getByText(
+      /No legal, security, compliance, financial, or professional advice/i,
+    ),
+  ).toBeVisible();
+  await expect(
+    legal.getByText(/No production support, managed service, hosted product/i),
+  ).toBeVisible();
+  await expect(
+    legal.getByText(/scanner capability descriptions are bounded/i),
+  ).toBeVisible();
 });
 
 test("fictional sample is embedded, provenance-limited, and not a standalone route", async ({

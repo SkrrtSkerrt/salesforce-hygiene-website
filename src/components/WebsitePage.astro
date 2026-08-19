@@ -8,6 +8,7 @@ import {
   faqs,
   howItWorks,
   homePath,
+  legalBoundaries,
   offerName,
   primaryCTA,
   privacyBoundary,
@@ -240,6 +241,20 @@ import {
         </p>
       </article>
     </div>
+  </section>
+
+  <section id="legal" class="section">
+    <div class="section-heading">
+      <p class="eyebrow">Legal and positioning boundary</p>
+      <h2>
+        Independent informational site. No implied affiliation or guarantee.
+      </h2>
+    </div>
+    <article class="card">
+      <ul class="bullets">
+        {legalBoundaries.map((item) => <li>{item}</li>)}
+      </ul>
+    </article>
   </section>
 
   <section id="faq" class="section">
