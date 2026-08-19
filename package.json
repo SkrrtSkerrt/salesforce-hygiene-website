@@ -1,0 +1,38 @@
+{
+  "name": "sf-hygiene-website",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "npm@10.9.8",
+  "engines": {
+    "node": "22.x",
+    "npm": "10.x"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "clean": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\"",
+    "build": "npm run clean && astro check && astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "npm run format:check && npm run build && npm run test:scanner && npm run test:e2e && npm run test:a11y && npm run test:security",
+    "test:scanner": "node --test tests/security.spec.mjs",
+    "test:e2e": "playwright test tests/site.spec.ts",
+    "test:a11y": "playwright test tests/a11y.spec.ts",
+    "test:security": "node scripts/scan-public-data.mjs",
+    "verify": "npm test"
+  },
+  "dependencies": {
+    "astro": "^7.2.3"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.10",
+    "@axe-core/playwright": "^4.13.0",
+    "@playwright/test": "^1.62.1",
+    "@types/node": "^26.2.0",
+    "prettier": "^3.9.6",
+    "prettier-plugin-astro": "^0.14.1",
+    "typescript": "^6.0.3"
+  }
+}

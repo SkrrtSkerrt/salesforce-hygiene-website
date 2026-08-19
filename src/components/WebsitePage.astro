@@ -1,0 +1,346 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import {
+  applicationFields,
+  canonicalOffer,
+  coverageCategories,
+  deliverables,
+  faqs,
+  howItWorks,
+  homePath,
+  offerName,
+  primaryCTA,
+  privacyBoundary,
+  problemScenarios,
+  sampleFindings,
+  sampleLimitations,
+  sampleNotAssessedItem,
+  sampleReviewItem,
+  sampleSummaryCards,
+  secondaryCTA,
+  siteName,
+} from "../data/site";
+---
+
+<BaseLayout
+  title={`${siteName} — Fixed-scope Salesforce Org Hygiene assessment`}
+  description="Informational site for a planned opt-in, fixed-scope, read-only Salesforce Org Hygiene pilot. No Salesforce or customer data is accepted through this website."
+>
+  <section id="overview" class="hero section">
+    <div class="hero-copy">
+      <p class="eyebrow">Informational release · opt-in only</p>
+      <h1>
+        Find selected Salesforce Org Hygiene risks before cleanup, migration, or
+        handoff.
+      </h1>
+      <p class="lede">
+        A planned fixed-scope, read-only sandbox assessment — {offerName} — intended
+        to produce an evidence-linked offline report. This website does not connect
+        to Salesforce.
+      </p>
+      <p class="hero-note">
+        Three free pilot places are planned. No Salesforce credentials, org IDs,
+        metadata, screenshots, reports, files, or customer evidence are accepted
+        through this website.
+      </p>
+      <div class="cta-row">
+        <a class="button button--primary" href={`${homePath}#apply`}
+          >{primaryCTA}</a
+        >
+        <a class="button button--secondary" href={`${homePath}#sample-report`}
+          >{secondaryCTA}</a
+        >
+      </div>
+    </div>
+
+    <aside class="hero-card" aria-labelledby="why-heading">
+      <h2 id="why-heading">Where a bounded review may help</h2>
+      <ul class="bullets">
+        {problemScenarios.map((item) => <li>{item}</li>)}
+      </ul>
+    </aside>
+  </section>
+
+  <section id="offer" class="section" aria-labelledby="offer-heading">
+    <div class="section-heading">
+      <p class="eyebrow">Free pilot offer</p>
+      <h2 id="offer-heading">
+        Fixed scope. Read-only. Separate technical gates.
+      </h2>
+      <p>{canonicalOffer}</p>
+    </div>
+  </section>
+
+  <section id="deliverables" class="section">
+    <div class="section-heading">
+      <p class="eyebrow">What accepted participants receive</p>
+      <h2>One bounded pilot. One offline report. One feedback loop.</h2>
+    </div>
+    <div class="card-grid card-grid--three">
+      {
+        deliverables.map((item) => (
+          <article class="card">
+            <p>{item}</p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section id="sample-report" class="section">
+    <div class="section-heading">
+      <p class="eyebrow">Embedded fictional sample report</p>
+      <h2>Report-shaped visual mockup, not scanner output.</h2>
+      <p>
+        This hand-authored preview uses fictional website fixtures only. It
+        shows presentation structure and does not prove private-engine behavior
+        or complete Salesforce coverage.
+      </p>
+    </div>
+
+    <div class="sample-report">
+      <div class="sample-banner">
+        Fictional demonstration report. It contains no customer, production,
+        sandbox, or Developer Org information and does not represent a complete
+        Salesforce assessment.
+      </div>
+      <div class="sample-header">
+        <div>
+          <p class="sample-kicker">Fictional organization</p>
+          <h3>Sunrise Cloud — sandbox review</h3>
+        </div>
+        <p class="sample-meta">
+          Visual mockup · Scope labels: Flow, ValidationRule, CustomField,
+          ApexClass, ApexTrigger
+        </p>
+      </div>
+
+      <div class="summary-grid">
+        {
+          sampleSummaryCards.map((card) => (
+            <article class="summary-card">
+              <span>{card.label}</span>
+              <strong>{card.value}</strong>
+            </article>
+          ))
+        }
+      </div>
+
+      <div class="card-grid card-grid--two">
+        {
+          sampleFindings.map((finding) => (
+            <article class="card card--finding">
+              <p class="card-label">
+                {finding.type} · {finding.label}
+              </p>
+              <h4>{finding.title}</h4>
+              <p>{finding.why}</p>
+              <p class="muted">Evidence: {finding.evidence}</p>
+              <p class="muted">Suggested next step: {finding.nextStep}</p>
+            </article>
+          ))
+        }
+      </div>
+
+      <div class="card-grid card-grid--two">
+        <article class="card card--muted">
+          <p class="card-label">
+            Manual review / coverage record · not a finding
+          </p>
+          <h4>{sampleReviewItem.title}</h4>
+          <p>{sampleReviewItem.why}</p>
+          <p class="muted">Suggested next step: {sampleReviewItem.nextStep}</p>
+        </article>
+        <article class="card card--muted">
+          <p class="card-label">Not Assessed · not a finding</p>
+          <h4>{sampleNotAssessedItem.title}</h4>
+          <p>{sampleNotAssessedItem.why}</p>
+        </article>
+      </div>
+
+      <div class="limitations">
+        <h4>Limitations</h4>
+        <ul class="bullets">
+          {sampleLimitations.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+
+      <p class="sample-disclosure">
+        Embedded preview only. No standalone HTML report or downloadable sample
+        is published by this informational site.
+      </p>
+    </div>
+  </section>
+
+  <section id="coverage" class="section">
+    <div class="section-heading">
+      <p class="eyebrow">Fixed-scope coverage and limits</p>
+      <h2>Bounded coverage is the point.</h2>
+      <p>
+        The planned fixed scope is limited to selected checks within the listed
+        metadata categories. Category inclusion does not promise complete
+        Salesforce coverage, complete risk detection, or a security assessment.
+      </p>
+    </div>
+    <div class="card-grid card-grid--two">
+      <article class="card">
+        <h3>Supported metadata categories</h3>
+        <ul class="bullets">
+          {coverageCategories.map((item) => <li>{item}</li>)}
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Distinct output states</h3>
+        <ul class="bullets">
+          <li>Detected finding</li>
+          <li>Manual review / coverage record — not a finding</li>
+          <li>Not Assessed — not a finding</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="how-it-works" class="section">
+    <div class="section-heading">
+      <p class="eyebrow">How it works</p>
+      <h2>Short path. Clear gates. No hidden Salesforce access.</h2>
+    </div>
+    <ol class="step-list">
+      {
+        howItWorks.map((item, index) => (
+          <li>
+            <span>{index + 1}</span>
+            <p>{item}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section id="privacy" class="section">
+    <div class="section-heading">
+      <p class="eyebrow">Privacy and boundaries</p>
+      <h2>Public website boundary. No Salesforce integration.</h2>
+    </div>
+    <div class="card-grid card-grid--two">
+      <article class="card">
+        <ul class="bullets">
+          {privacyBoundary.map((item) => <li>{item}</li>)}
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Current contact state</h3>
+        <p>
+          No live application endpoint is enabled. Project questions may be
+          opened through the public GitHub repository, but visitors must not
+          include Salesforce credentials, org identifiers, metadata,
+          screenshots, reports, files, customer names, or confidential
+          information. No cold email, purchased lists, enrichment, or
+          unsolicited direct messages.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section id="faq" class="section">
+    <div class="section-heading">
+      <p class="eyebrow">FAQ</p>
+      <h2>Plain answers. No hidden scope.</h2>
+    </div>
+    <div class="faq-list">
+      {
+        faqs.map((item) => (
+          <details class="faq-item">
+            <summary>{item.question}</summary>
+            <p>{item.answer}</p>
+          </details>
+        ))
+      }
+    </div>
+  </section>
+
+  <section id="apply" class="section">
+    <div class="section-heading">
+      <p class="eyebrow">Inert application preview</p>
+      <h2>No submission endpoint exists.</h2>
+      <p>
+        These disabled controls show the proposed intake shape. They cannot
+        submit, store, transmit, or process information.
+      </p>
+    </div>
+
+    <form
+      class="application-form"
+      aria-describedby="form-note form-status"
+      aria-label="Disabled pilot application preview"
+      autocomplete="off"
+    >
+      <p id="form-note" class="form-note">
+        Do not enter Salesforce credentials, org IDs, metadata, screenshots,
+        files, reports, customer names, or confidential business information. No
+        unrestricted message or interest field is part of v1.
+      </p>
+      <p id="form-status" class="form-status" role="status">
+        Informational preview: all controls and submission are disabled.
+      </p>
+      <div class="field-grid">
+        {
+          applicationFields.map((field) => (
+            <label class="field" for={field.id}>
+              <span>
+                {field.label}
+                {field.required ? " — required" : " — optional"}
+              </span>
+              {field.kind === "select" ? (
+                <select
+                  id={field.id}
+                  name={field.id}
+                  required={field.required}
+                  disabled
+                >
+                  <option value="">Select one</option>
+                  {field.options.map((option) => (
+                    <option value={option}>{option}</option>
+                  ))}
+                </select>
+              ) : (
+                <input
+                  id={field.id}
+                  name={field.id}
+                  type={field.type}
+                  required={field.required}
+                  autocomplete={field.autocomplete}
+                  maxlength={field.maxlength}
+                  disabled
+                />
+              )}
+              <small>{field.hint}</small>
+            </label>
+          ))
+        }
+      </div>
+      <label class="checkbox-row" for="consent-acknowledgement">
+        <input
+          id="consent-acknowledgement"
+          name="consent-acknowledgement"
+          type="checkbox"
+          required
+          disabled
+        />
+        <span>
+          I consent to use of the approved non-sensitive application information
+          only for responding to this opt-in pilot request. This acknowledgement
+          does not authorize Salesforce access or technical work.
+        </span>
+      </label>
+      <button
+        class="button button--primary"
+        type="button"
+        disabled
+        aria-disabled="true"
+      >
+        Application submission disabled
+      </button>
+    </form>
+  </section>
+</BaseLayout>

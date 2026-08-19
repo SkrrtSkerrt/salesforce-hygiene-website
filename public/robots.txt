@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://skrrtskerrt.github.io/salesforce-hygiene-website/sitemap.xml

@@ -1,0 +1,72 @@
+---
+import "../styles/global.css";
+import { homePath, navigation, primaryCTA, siteName } from "../data/site";
+
+const {
+  title,
+  description,
+  robots = "index, follow",
+  includeCanonical = true,
+} = Astro.props;
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en" class="theme-trustworthy">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="robots" content={robots} />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {includeCanonical && <meta property="og:url" content={canonicalURL} />}
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    {includeCanonical && <link rel="canonical" href={canonicalURL} />}
+    <link rel="icon" href={`${homePath}favicon.svg`} type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="brand-lockup">
+        <a class="brand-name" href={homePath}>{siteName}</a>
+        <span class="brand-subtitle">Salesforce Org Hygiene assessment</span>
+      </div>
+
+      <nav aria-label="Primary" class="site-nav">
+        {navigation.map((item) => <a href={item.href}>{item.label}</a>)}
+        <a class="nav-cta" href={`${homePath}#apply`}>{primaryCTA}</a>
+      </nav>
+    </header>
+
+    <main id="main-content" class="site-main" tabindex="-1">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <nav aria-label="Footer" class="footer-nav">
+        <a href={`${homePath}#privacy`}>Privacy and data boundary</a>
+        <a href={`${homePath}#coverage`}>Scope and limitations</a>
+        <a href={`${homePath}#sample-report`}>Embedded fictional sample</a>
+        <a href={`${homePath}#apply`}>Inert application preview</a>
+      </nav>
+      <p>
+        {siteName} is an informational static website. It does not connect to Salesforce,
+        collect applications, host customer reports, or accept Salesforce or customer
+        evidence.
+      </p>
+      <p>
+        Salesforce is a trademark of Salesforce, Inc. This independent project
+        is not affiliated with, sponsored by, or endorsed by Salesforce or
+        Salesforce, Inc.
+      </p>
+    </footer>
+  </body>
+</html>

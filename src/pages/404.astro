@@ -1,0 +1,23 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { homePath } from "../data/site";
+---
+
+<BaseLayout
+  title="Page not found — SF Hygiene"
+  description="The requested page is not part of the SF Hygiene informational site."
+  robots="noindex, follow"
+  includeCanonical={false}
+>
+  <section class="section" aria-labelledby="not-found-heading">
+    <div class="section-heading">
+      <p class="eyebrow">404</p>
+      <h1 id="not-found-heading">Page not found</h1>
+      <p>
+        This informational site exposes one primary page. Return to the home
+        page.
+      </p>
+      <p><a class="button button--primary" href={homePath}>Return home</a></p>
+    </div>
+  </section>
+</BaseLayout>
