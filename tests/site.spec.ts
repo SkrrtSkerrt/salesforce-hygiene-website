@@ -52,6 +52,33 @@ test("home page renders the locked offer and permanent website boundary", async 
   await expect(
     page.getByText("Does this website connect to Salesforce?", { exact: true }),
   ).toBeVisible();
+  const privacy = page.locator("#privacy");
+  await expect(
+    privacy.getByText(/inert application preview cannot submit/i),
+  ).toBeVisible();
+  await expect(
+    privacy.getByText(
+      /public GitHub issue template is only a non-data fit-check path/i,
+    ),
+  ).toBeVisible();
+  await expect(
+    privacy.getByText(
+      /Do not include restricted Salesforce material, customer material/i,
+    ),
+  ).toBeVisible();
+  await expect(
+    privacy.getByText(
+      /closing, deleting, editing, or redacting the public GitHub issue/i,
+    ),
+  ).toBeVisible();
+  await expect(
+    privacy.getByText(
+      /Technical-pilot retention and deletion terms require a later written gate/i,
+    ),
+  ).toBeVisible();
+  await expect(
+    privacy.getByText(/No analytics, scripts, iframes, form submission/i),
+  ).toBeVisible();
   await expect(
     page.getByRole("heading", {
       name: /Independent informational site\. No implied affiliation or guarantee\./i,
@@ -115,6 +142,7 @@ test("inert form matches the constrained field inventory and has no submission s
 
   await expect(form).toBeVisible();
   await expect(form).not.toHaveAttribute("action");
+  await expect(form).not.toHaveAttribute("method");
   await expect(form.locator("textarea")).toHaveCount(0);
   await expect(form.locator('input[type="file"]')).toHaveCount(0);
   await expect(form.locator("input")).toHaveCount(5);
@@ -225,7 +253,7 @@ test("built page makes no third-party requests or client-side collection calls",
   await expect(page.locator("script, iframe")).toHaveCount(0);
   await expect(
     page.locator(
-      'form[action], script[src^="http"], iframe[src^="http"], link[rel="stylesheet"][href^="http"]',
+      'form[action], form[method], script[src^="http"], iframe[src^="http"], link[rel="stylesheet"][href^="http"]',
     ),
   ).toHaveCount(0);
 });

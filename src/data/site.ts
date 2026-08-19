@@ -58,12 +58,17 @@ export const howItWorks = [
 
 export const privacyBoundary = [
   "This website does not connect to Salesforce.",
+  "No live application endpoint is enabled; the inert application preview cannot submit, store, transmit, or process information.",
+  "The public GitHub issue template is only a non-data fit-check path and must stay generic.",
   "No Salesforce credentials, org identifiers, metadata, screenshots, reports, files, or customer evidence are accepted through this website.",
+  "Do not include restricted Salesforce material, customer material, confidential business information, credentials, tokens, secrets, org identifiers, screenshots, reports, metadata, source snippets, raw logs, or files in a public issue.",
+  "Deletion or correction requests for public fit-check material can be made by closing, deleting, editing, or redacting the public GitHub issue content under the requester's GitHub account controls.",
+  "Technical-pilot retention and deletion terms require a later written gate before any customer-specific technical material is requested or accepted.",
   "Any later authorized technical material uses a separate governed channel.",
   "The website remains separate from the private scanner; any later pilot execution requires independent evidence that the approved workflow is read-only.",
   "The assessment is not a security audit or compliance certification.",
   "Each technical pilot requires separate customer-specific planning and authorization.",
-  "V1 uses no analytics.",
+  "No analytics, scripts, iframes, form submission, hosted dashboard, database, webhook, third-party runtime collection, or customer evidence collection is enabled.",
 ];
 
 export const legalBoundaries = [
