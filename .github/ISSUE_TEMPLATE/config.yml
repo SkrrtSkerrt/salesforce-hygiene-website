@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Non-data pilot fit-check boundary
+    url: https://github.com/SkrrtSkerrt/salesforce-hygiene-website/issues/new?template=pilot-fit-check.yml
+    about: Use only for opt-in, non-data Salesforce Org Hygiene pilot fit-check requests.

@@ -1,7 +1,10 @@
 import { expect, test } from "@playwright/test";
 
 const canonicalOffer =
-  "Three free, fixed-scope, read-only pilot assessments. Participants opt in and provide structured feedback. No cold outreach or hidden sales pressure. This website never accepts Salesforce or customer evidence; any later authorized technical material uses a separate governed channel.";
+  "Three free, fixed-scope, read-only pilot assessments. Participants opt in through a public non-data fit-check issue and provide structured feedback. No cold outreach or hidden sales pressure. This website never accepts Salesforce or customer evidence; any later authorized technical material uses a separate governed channel.";
+const primaryCTA = "Open a Non-Data Fit-Check Issue";
+const pilotIssueUrl =
+  "https://github.com/SkrrtSkerrt/salesforce-hygiene-website/issues/new?template=pilot-fit-check.yml";
 const pagesMode = process.env.GITHUB_PAGES === "true";
 const homePath = pagesMode ? "/salesforce-hygiene-website/" : "/";
 const pagePath = (path: string) => `${homePath}${path}`;
@@ -32,6 +35,15 @@ test("home page renders the locked offer and permanent website boundary", async 
     }),
   ).toBeVisible();
   await expect(page.getByText(canonicalOffer, { exact: true })).toBeVisible();
+  await expect(page.getByRole("link", { name: primaryCTA })).toHaveCount(2);
+  for (const cta of await page.getByRole("link", { name: primaryCTA }).all()) {
+    await expect(cta).toHaveAttribute("href", pilotIssueUrl);
+  }
+  await expect(
+    page.getByRole("link", {
+      name: "Open the non-data fit-check issue template",
+    }),
+  ).toHaveAttribute("href", pilotIssueUrl);
   await expect(
     page.getByText(
       /This website never accepts Salesforce or customer evidence/i,

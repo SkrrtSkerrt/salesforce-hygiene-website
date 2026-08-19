@@ -1,6 +1,12 @@
 ---
 import "../styles/global.css";
-import { homePath, navigation, primaryCTA, siteName } from "../data/site";
+import {
+  homePath,
+  navigation,
+  pilotIssueUrl,
+  primaryCTA,
+  siteName,
+} from "../data/site";
 
 const {
   title,
@@ -42,7 +48,9 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
       <nav aria-label="Primary" class="site-nav">
         {navigation.map((item) => <a href={item.href}>{item.label}</a>)}
-        <a class="nav-cta" href={`${homePath}#apply`}>{primaryCTA}</a>
+        <a class="nav-cta" href={pilotIssueUrl} rel="noopener noreferrer"
+          >{primaryCTA}</a
+        >
       </nav>
     </header>
 

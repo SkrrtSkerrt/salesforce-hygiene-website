@@ -10,6 +10,7 @@ import {
   homePath,
   legalBoundaries,
   offerName,
+  pilotIssueUrl,
   primaryCTA,
   privacyBoundary,
   problemScenarios,
@@ -45,8 +46,10 @@ import {
         through this website.
       </p>
       <div class="cta-row">
-        <a class="button button--primary" href={`${homePath}#apply`}
-          >{primaryCTA}</a
+        <a
+          class="button button--primary"
+          href={pilotIssueUrl}
+          rel="noopener noreferrer">{primaryCTA}</a
         >
         <a class="button button--secondary" href={`${homePath}#sample-report`}
           >{secondaryCTA}</a
@@ -232,12 +235,17 @@ import {
       <article class="card">
         <h3>Current contact state</h3>
         <p>
-          No live application endpoint is enabled. Project questions may be
-          opened through the public GitHub repository, but visitors must not
-          include Salesforce credentials, org identifiers, metadata,
+          No live application endpoint is enabled. Opt-in fit-check requests may
+          be opened through the public GitHub issue template, but visitors must
+          not include Salesforce credentials, org identifiers, metadata,
           screenshots, reports, files, customer names, or confidential
           information. No cold email, purchased lists, enrichment, or
           unsolicited direct messages.
+        </p>
+        <p>
+          <a href={pilotIssueUrl} rel="noopener noreferrer">
+            Open the non-data fit-check issue template
+          </a>.
         </p>
       </article>
     </div>

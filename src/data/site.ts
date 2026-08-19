@@ -1,10 +1,12 @@
 export const siteName = "SF Hygiene";
 export const offerName = "Salesforce Org Hygiene assessment";
 export const homePath = `${import.meta.env.BASE_URL.replace(/\/?$/, "/")}`;
-export const primaryCTA = "Review the Inert Pilot Application";
+export const primaryCTA = "Open a Non-Data Fit-Check Issue";
 export const secondaryCTA = "View the Embedded Fictional Sample";
+export const pilotIssueUrl =
+  "https://github.com/SkrrtSkerrt/salesforce-hygiene-website/issues/new?template=pilot-fit-check.yml";
 export const canonicalOffer =
-  "Three free, fixed-scope, read-only pilot assessments. Participants opt in and provide structured feedback. No cold outreach or hidden sales pressure. This website never accepts Salesforce or customer evidence; any later authorized technical material uses a separate governed channel.";
+  "Three free, fixed-scope, read-only pilot assessments. Participants opt in through a public non-data fit-check issue and provide structured feedback. No cold outreach or hidden sales pressure. This website never accepts Salesforce or customer evidence; any later authorized technical material uses a separate governed channel.";
 
 export const navigation = [
   { label: "Overview", href: `${homePath}#overview` },
@@ -45,7 +47,8 @@ export const coverageCategories = [
 
 export const howItWorks = [
   "Review the non-sensitive application shape without submitting anything through this informational release.",
-  "After a separately authorized public intake exists, opt-in applicants may attend a short non-data qualification conversation.",
+  "Open a public non-data fit-check issue only if you can keep the request generic and free of Salesforce/customer evidence.",
+  "After a separately authorized response, opt-in applicants may attend a short non-data qualification conversation.",
   "If accepted, complete customer-specific pilot planning outside this website.",
   "Approve a later exact collection gate before any Salesforce or sandbox activity.",
   "Use a dedicated named assessment user, approved command allowlist, access owner, and expiry under the governed operator-controlled workflow.",
@@ -91,7 +94,7 @@ export const faqs = [
   {
     question: "Why is the pilot free?",
     answer:
-      "The first cohort is an opt-in validation effort intended to gather structured feedback before anything broader is offered.",
+      "The first cohort is an opt-in validation effort intended to gather structured feedback before anything broader is offered. Use the public non-data fit-check issue only if you can keep the request generic and free of Salesforce/customer evidence.",
   },
   {
     question: "What metadata is assessed?",

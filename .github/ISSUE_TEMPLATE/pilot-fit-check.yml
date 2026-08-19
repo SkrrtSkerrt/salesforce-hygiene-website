@@ -1,0 +1,73 @@
+name: Non-data pilot fit-check
+description: Opt in to a non-data fit-check conversation for the Salesforce Org Hygiene pilot cohort.
+title: "Non-data pilot fit-check request"
+labels:
+  - pilot-fit-check
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this issue template only for an opt-in, non-data fit-check conversation.
+
+        Do not include Salesforce credentials, org IDs, instance URLs, metadata, screenshots, reports, files, customer names, formulas, source snippets, raw logs, secrets, or confidential business information.
+
+        This request does not authorize Salesforce access, technical collection, customer-specific report delivery, remediation, production access, package publication, hosted service, or external LLM/subprocessor use.
+  - type: dropdown
+    id: persona
+    attributes:
+      label: Role category
+      description: Select the closest public-safe category. Do not identify customers or Salesforce orgs.
+      options:
+        - Salesforce platform owner or admin leader
+        - CRM operations or RevOps leader
+        - Salesforce consultant or implementation partner
+        - Technical founder or CTO with Salesforce responsibility
+        - Other public-safe operator role
+    validations:
+      required: true
+  - type: dropdown
+    id: company_size
+    attributes:
+      label: Organization-size range
+      description: Controlled range only.
+      options:
+        - 1-49
+        - 50-249
+        - 250-999
+        - 1,000+
+        - Prefer not to say
+    validations:
+      required: true
+  - type: dropdown
+    id: primary_trigger
+    attributes:
+      label: Primary hygiene concern
+      description: Select one non-sensitive trigger.
+      options:
+        - Admin turnover or inherited org risk
+        - Cleanup or migration preparation
+        - Release confidence / automation uncertainty
+        - Partner handoff or pre-remediation scoping
+        - Audit-readiness or governance concern
+        - Not sure yet
+    validations:
+      required: true
+  - type: dropdown
+    id: feedback_willingness
+    attributes:
+      label: Feedback willingness
+      description: Confirm the non-data feedback path.
+      options:
+        - I can join a short non-data feedback conversation
+        - I only want to watch public progress for now
+    validations:
+      required: true
+  - type: dropdown
+    id: boundary_acknowledgement
+    attributes:
+      label: Boundary acknowledgement
+      description: Required before any response.
+      options:
+        - I will not include Salesforce/customer data or request technical access in this issue
+    validations:
+      required: true
