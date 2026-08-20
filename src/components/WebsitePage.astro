@@ -73,13 +73,6 @@ import {
       </h2>
       <p>{canonicalOffer}</p>
     </div>
-  </section>
-
-  <section id="deliverables" class="section">
-    <div class="section-heading">
-      <p class="eyebrow">What accepted participants receive</p>
-      <h2>One bounded pilot. One offline report. One feedback loop.</h2>
-    </div>
     <div class="card-grid card-grid--three">
       {
         deliverables.map((item) => (
@@ -244,7 +237,7 @@ import {
         </p>
         <p>
           <a href={pilotIssueUrl} rel="noopener noreferrer">
-            Open the non-data fit-check issue template
+            Open the issue template
           </a>.
         </p>
       </article>
@@ -299,18 +292,18 @@ import {
   <section id="apply" class="section">
     <div class="section-heading">
       <p class="eyebrow">Inert application preview</p>
-      <h2>No submission endpoint exists.</h2>
+      <h2 id="apply-heading">No submission endpoint exists.</h2>
       <p>
         These disabled controls show the proposed intake shape. They cannot
         submit, store, transmit, or process information.
       </p>
     </div>
 
-    <form
+    <div
       class="application-form"
+      role="group"
+      aria-labelledby="apply-heading"
       aria-describedby="form-note form-status"
-      aria-label="Disabled pilot application preview"
-      autocomplete="off"
     >
       <p id="form-note" class="form-note">
         Do not enter Salesforce credentials, org IDs, metadata, screenshots,
@@ -378,6 +371,6 @@ import {
       >
         Application submission disabled
       </button>
-    </form>
+    </div>
   </section>
 </BaseLayout>

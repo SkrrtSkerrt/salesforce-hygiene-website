@@ -3,10 +3,11 @@ export const offerName = "Salesforce Org Hygiene assessment";
 export const homePath = `${import.meta.env.BASE_URL.replace(/\/?$/, "/")}`;
 export const primaryCTA = "Open a Non-Data Fit-Check Issue";
 export const secondaryCTA = "View the Embedded Fictional Sample";
+export const applyNavLabel = "Apply";
 export const pilotIssueUrl =
   "https://github.com/SkrrtSkerrt/salesforce-hygiene-website/issues/new?template=pilot-fit-check.yml";
 export const canonicalOffer =
-  "Three free, fixed-scope, read-only pilot assessments. Participants opt in through a public non-data fit-check issue and provide structured feedback. No cold outreach or hidden sales pressure. This website never accepts Salesforce or customer evidence; any later authorized technical material uses a separate governed channel.";
+  "Three free, fixed-scope, read-only pilot assessments. Opt in through a public non-data fit-check issue and provide structured feedback. No cold outreach or hidden sales pressure. Salesforce or customer evidence is never accepted here; any later authorized technical material uses a separate governed channel.";
 
 export const navigation = [
   { label: "Overview", href: `${homePath}#overview` },
@@ -47,28 +48,24 @@ export const coverageCategories = [
 
 export const howItWorks = [
   "Review the non-sensitive application shape without submitting anything through this informational release.",
-  "Open a public non-data fit-check issue only if you can keep the request generic and free of Salesforce/customer evidence.",
-  "After a separately authorized response, opt-in applicants may attend a short non-data qualification conversation.",
-  "If accepted, complete customer-specific pilot planning outside this website.",
+  "Open a public non-data fit-check issue only if the request stays generic and free of Salesforce/customer evidence.",
+  "After a separately authorized response, opt-in applicants may join a short non-data qualification conversation.",
+  "If accepted, move customer-specific planning outside this website.",
   "Approve a later exact collection gate before any Salesforce or sandbox activity.",
   "Use a dedicated named assessment user, approved command allowlist, access owner, and expiry under the governed operator-controlled workflow.",
-  "Complete analyst disposition and independent report review before secure delivery to verified recipients.",
-  "Revoke access, close evidence handling, and provide structured feedback.",
+  "Finish review, secure delivery, revocation, and structured feedback.",
 ];
 
 export const privacyBoundary = [
   "This website does not connect to Salesforce.",
-  "No live application endpoint is enabled; the inert application preview cannot submit, store, transmit, or process information.",
-  "The public GitHub issue template is only a non-data fit-check path and must stay generic.",
+  "The public GitHub issue template is the only non-data fit-check path and must stay generic.",
   "No Salesforce credentials, org identifiers, metadata, screenshots, reports, files, or customer evidence are accepted through this website.",
   "Do not include restricted Salesforce material, customer material, confidential business information, credentials, tokens, secrets, org identifiers, screenshots, reports, metadata, source snippets, raw logs, or files in a public issue.",
-  "Deletion or correction requests for public fit-check material can be made by closing, deleting, editing, or redacting the public GitHub issue content under the requester's GitHub account controls.",
+  "Deletion or correction requests for public fit-check material use the requester’s GitHub account controls: close, delete, edit, or redact.",
   "Technical-pilot retention and deletion terms require a later written gate before any customer-specific technical material is requested or accepted.",
   "Any later authorized technical material uses a separate governed channel.",
-  "The website remains separate from the private scanner; any later pilot execution requires independent evidence that the approved workflow is read-only.",
-  "The assessment is not a security audit or compliance certification.",
-  "Each technical pilot requires separate customer-specific planning and authorization.",
   "No analytics, scripts, iframes, form submission, hosted dashboard, database, webhook, third-party runtime collection, or customer evidence collection is enabled.",
+  "The assessment is not a security audit or compliance certification.",
 ];
 
 export const legalBoundaries = [

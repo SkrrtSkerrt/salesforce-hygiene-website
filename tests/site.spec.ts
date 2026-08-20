@@ -1,8 +1,9 @@
 import { expect, test } from "@playwright/test";
 
 const canonicalOffer =
-  "Three free, fixed-scope, read-only pilot assessments. Participants opt in through a public non-data fit-check issue and provide structured feedback. No cold outreach or hidden sales pressure. This website never accepts Salesforce or customer evidence; any later authorized technical material uses a separate governed channel.";
+  "Three free, fixed-scope, read-only pilot assessments. Opt in through a public non-data fit-check issue and provide structured feedback. No cold outreach or hidden sales pressure. Salesforce or customer evidence is never accepted here; any later authorized technical material uses a separate governed channel.";
 const primaryCTA = "Open a Non-Data Fit-Check Issue";
+const applyNavLabel = "Apply";
 const pilotIssueUrl =
   "https://github.com/SkrrtSkerrt/salesforce-hygiene-website/issues/new?template=pilot-fit-check.yml";
 const pagesMode = process.env.GITHUB_PAGES === "true";
@@ -35,30 +36,28 @@ test("home page renders the locked offer and permanent website boundary", async 
     }),
   ).toBeVisible();
   await expect(page.getByText(canonicalOffer, { exact: true })).toBeVisible();
-  await expect(page.getByRole("link", { name: primaryCTA })).toHaveCount(2);
-  for (const cta of await page.getByRole("link", { name: primaryCTA }).all()) {
-    await expect(cta).toHaveAttribute("href", pilotIssueUrl);
-  }
+  await expect(page.getByRole("link", { name: primaryCTA })).toHaveCount(1);
+  await expect(page.getByRole("link", { name: applyNavLabel })).toHaveAttribute(
+    "href",
+    pilotIssueUrl,
+  );
+  await expect(page.getByRole("link", { name: primaryCTA })).toHaveAttribute(
+    "href",
+    pilotIssueUrl,
+  );
   await expect(
-    page.getByRole("link", {
-      name: "Open the non-data fit-check issue template",
-    }),
+    page.getByRole("link", { name: "Open the issue template" }),
   ).toHaveAttribute("href", pilotIssueUrl);
   await expect(
-    page.getByText(
-      /This website never accepts Salesforce or customer evidence/i,
-    ),
+    page.getByText(/Salesforce or customer evidence is never accepted here/i),
   ).toBeVisible();
   await expect(
     page.getByText("Does this website connect to Salesforce?", { exact: true }),
   ).toBeVisible();
   const privacy = page.locator("#privacy");
   await expect(
-    privacy.getByText(/inert application preview cannot submit/i),
-  ).toBeVisible();
-  await expect(
     privacy.getByText(
-      /public GitHub issue template is only a non-data fit-check path/i,
+      /public GitHub issue template is the only non-data fit-check path/i,
     ),
   ).toBeVisible();
   await expect(
@@ -66,9 +65,13 @@ test("home page renders the locked offer and permanent website boundary", async 
       /Do not include restricted Salesforce material, customer material/i,
     ),
   ).toBeVisible();
+  const apply = page.locator("#apply");
+  await expect(
+    apply.getByText(/disabled controls show the proposed intake shape/i),
+  ).toBeVisible();
   await expect(
     privacy.getByText(
-      /closing, deleting, editing, or redacting the public GitHub issue/i,
+      /GitHub account controls: close, delete, edit, or redact/i,
     ),
   ).toBeVisible();
   await expect(
@@ -136,13 +139,12 @@ test("inert form matches the constrained field inventory and has no submission s
   page,
 }) => {
   await page.goto(homePath);
-  const form = page.getByRole("form", {
-    name: "Disabled pilot application preview",
+  const form = page.getByRole("group", {
+    name: "No submission endpoint exists.",
   });
 
   await expect(form).toBeVisible();
-  await expect(form).not.toHaveAttribute("action");
-  await expect(form).not.toHaveAttribute("method");
+  await expect(page.locator("form")).toHaveCount(0);
   await expect(form.locator("textarea")).toHaveCount(0);
   await expect(form.locator('input[type="file"]')).toHaveCount(0);
   await expect(form.locator("input")).toHaveCount(5);
