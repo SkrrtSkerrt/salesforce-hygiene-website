@@ -25,7 +25,7 @@ import {
 ---
 
 <BaseLayout
-  title={`${siteName} — Fixed-scope Salesforce Org Hygiene assessment`}
+  title={`${siteName} - Fixed-scope Salesforce Org Hygiene assessment`}
   description="Informational site for a planned opt-in, fixed-scope, read-only Salesforce Org Hygiene pilot. No Salesforce or customer data is accepted through this website."
 >
   <section id="overview" class="hero section">
@@ -36,7 +36,7 @@ import {
         handoff.
       </h1>
       <p class="lede">
-        A planned fixed-scope, read-only sandbox assessment — {offerName} — intended
+        A planned fixed-scope, read-only sandbox assessment - {offerName} - intended
         to produce an evidence-linked offline report. This website does not connect
         to Salesforce.
       </p>
@@ -104,7 +104,7 @@ import {
       <div class="sample-header">
         <div>
           <p class="sample-kicker">Fictional organization</p>
-          <h3>Sunrise Cloud — sandbox review</h3>
+          <h3>Sunrise Cloud - sandbox review</h3>
         </div>
         <p class="sample-meta">
           Visual mockup · Scope labels: Flow, ValidationRule, CustomField,
@@ -190,8 +190,8 @@ import {
         <h3>Distinct output states</h3>
         <ul class="bullets">
           <li>Detected finding</li>
-          <li>Manual review / coverage record — not a finding</li>
-          <li>Not Assessed — not a finding</li>
+          <li>Manual review / coverage record - not a finding</li>
+          <li>Not Assessed - not a finding</li>
         </ul>
       </article>
     </div>
@@ -319,7 +319,7 @@ import {
             <label class="field" for={field.id}>
               <span>
                 {field.label}
-                {field.required ? " — required" : " — optional"}
+                {field.required ? " - required" : " - optional"}
               </span>
               {field.kind === "select" ? (
                 <select

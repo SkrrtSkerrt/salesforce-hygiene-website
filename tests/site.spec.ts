@@ -11,19 +11,19 @@ const homePath = pagesMode ? "/salesforce-hygiene-website/" : "/";
 const pagePath = (path: string) => `${homePath}${path}`;
 
 const expectedFieldLabels = [
-  "Full name — required",
-  "Business email or approved contact address — required",
-  "Applicant company or organization name — optional",
-  "Role or title — required",
-  "Organization-size range — required",
-  "Salesforce team-size range — required",
-  "Approximate Salesforce org-age range — required",
-  "Primary hygiene concern — required",
-  "Sandbox availability — required",
-  "Authority to approve a pilot — required",
-  "Onboarding and feedback availability — required",
-  "Operator type — optional",
-  "Cleanup, migration, or handoff timeframe — optional",
+  "Full name - required",
+  "Business email or approved contact address - required",
+  "Applicant company or organization name - optional",
+  "Role or title - required",
+  "Organization-size range - required",
+  "Salesforce team-size range - required",
+  "Approximate Salesforce org-age range - required",
+  "Primary hygiene concern - required",
+  "Sandbox availability - required",
+  "Authority to approve a pilot - required",
+  "Onboarding and feedback availability - required",
+  "Operator type - optional",
+  "Cleanup, migration, or handoff timeframe - optional",
 ];
 
 test("home page renders the locked offer and permanent website boundary", async ({
